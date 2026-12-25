@@ -7,41 +7,55 @@
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
-<header>
-  <h1>おすすめコース申請</h1>
-  <div id="who" hidden>
-    <span id="who-name"></span>
-    <button type="button" id="logout" class="link">ログアウト</button>
+<header class="top">
+  <div class="inner">
+    <h1>おすすめコース申請</h1>
+    <div id="who" hidden>
+      <span class="who-name"><span id="who-name"></span> さん</span>
+      <button type="button" id="logout" class="link">ログアウト</button>
+    </div>
   </div>
 </header>
 
 <main>
   <!-- ログイン -->
-  <section id="view-login" hidden>
-    <p>職人名とパスワードでログインしてください。</p>
+  <section id="view-login" class="panel" hidden>
+    <h2>ログイン</h2>
+    <p class="lead">職人名とパスワードを入力してください。</p>
     <form id="login-form">
       <label for="login-author">職人名</label>
       <input id="login-author" type="text" autocomplete="username" autocapitalize="none" required>
       <label for="login-password">パスワード</label>
       <input id="login-password" type="password" autocomplete="current-password" required>
-      <button type="submit">ログイン</button>
+      <p class="error" id="login-error"></p>
+      <button type="submit" class="primary wide">ログイン</button>
     </form>
-    <p class="error" id="login-error"></p>
   </section>
 
   <!-- ホーム -->
   <section id="view-home" hidden>
-    <p class="notice-line" id="home-message"></p>
-    <button type="button" id="go-notice">コース申請</button>
-    <p class="small" id="home-limit"></p>
+    <p class="message" id="home-message" hidden></p>
 
-    <h2>申請したコース</h2>
-    <p id="list-empty" class="small" hidden>まだ申請していません。</p>
-    <ul id="list" class="applications"></ul>
+    <div class="panel">
+      <h2>コースを申請する</h2>
+      <p class="lead">おすすめコースにしたい自分のコースを申請できます。申請は1日1コースまでです。</p>
+      <button type="button" id="go-notice" class="primary wide">コース申請</button>
+      <p class="small" id="home-limit"></p>
+    </div>
+
+    <div class="panel">
+      <div class="panel-head">
+        <h2>申請したコース</h2>
+        <button type="button" id="reload" class="small-btn">再読み込み</button>
+      </div>
+      <p class="small" id="list-updated"></p>
+      <p id="list-empty" class="empty" hidden>まだ申請していません。</p>
+      <ul id="list" class="applications"></ul>
+    </div>
   </section>
 
   <!-- 注意点 -->
-  <section id="view-notice" hidden>
+  <section id="view-notice" class="panel" hidden>
     <h2>申請の前にお読みください</h2>
     <!-- ここの文章は運営の方針に合わせて書き換えてください -->
     <ol class="notes">
@@ -54,13 +68,13 @@
     </ol>
     <label class="check"><input type="checkbox" id="notice-check"> 上の内容を読みました</label>
     <div class="buttons">
-      <button type="button" id="notice-next" disabled>次へ</button>
-      <button type="button" class="plain" data-back>戻る</button>
+      <button type="button" class="secondary" data-back>戻る</button>
+      <button type="button" class="primary" id="notice-next" disabled>次へ</button>
     </div>
   </section>
 
   <!-- 入力 -->
-  <section id="view-form" hidden>
+  <section id="view-form" class="panel" hidden>
     <h2>コースを申請する</h2>
     <form id="apply-form">
       <label for="form-input">コースID、またはコースのセーブデータ</label>
@@ -77,12 +91,12 @@
       <textarea id="form-comment" rows="5" maxlength="500"></textarea>
       <p class="small"><span id="comment-count">0</span> / 500文字</p>
 
+      <p class="error" id="form-error"></p>
       <div class="buttons">
-        <button type="submit" id="form-submit">送信</button>
-        <button type="button" class="plain" data-back>戻る</button>
+        <button type="button" class="secondary" data-back>戻る</button>
+        <button type="submit" class="primary" id="form-submit">送信</button>
       </div>
     </form>
-    <p class="error" id="form-error"></p>
   </section>
 </main>
 

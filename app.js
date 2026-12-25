@@ -91,19 +91,37 @@
     return d.getFullYear() + "/" + p(d.getMonth() + 1) + "/" + p(d.getDate()) + " " + p(d.getHours()) + ":" + p(d.getMinutes());
   }
 
+  function setMessage(text) {
+    $("home-message").textContent = text || "";
+    $("home-message").hidden = !text;
+  }
+
   function openHome(message) {
     $("who").hidden = false;
     $("who-name").textContent = session.author;
-    $("home-message").textContent = message || "";
+    setMessage(message);
     show("home");
-    request("GET", "/apply-api/applications").then(function (r) {
+    loadList();
+  }
+
+  // 申請の一覧と、今日申請できるかをサーバーから読み込む（再読み込みボタンからも呼ぶ）
+  function loadList() {
+    var btn = $("reload");
+    btn.disabled = true;
+    $("list-updated").textContent = "読み込み中...";
+    return request("GET", "/apply-api/applications").then(function (r) {
+      btn.disabled = false;
       if (r.status === 401) { toLogin(errorText(r)); return; }
-      if (r.status !== 200 || !r.data.ok) { $("home-message").textContent = errorText(r); return; }
+      if (r.status !== 200 || !r.data.ok) { $("list-updated").textContent = errorText(r); return; }
       renderList(r.data.applications);
       $("go-notice").disabled = r.data.appliedToday;
       $("home-limit").textContent = r.data.appliedToday ? "今日はすでに申請しています。申請できるのは1日1コースです。" : "";
+      var n = new Date(), p = function (v) { return (v < 10 ? "0" : "") + v; };
+      $("list-updated").textContent = "最終更新 " + p(n.getHours()) + ":" + p(n.getMinutes()) + ":" + p(n.getSeconds());
     });
   }
+
+  $("reload").addEventListener("click", function () { setMessage(""); loadList(); });
 
   function renderList(items) {
     var ul = $("list");
@@ -111,6 +129,7 @@
     $("list-empty").hidden = items.length > 0;
     items.forEach(function (it) {
       var li = document.createElement("li");
+      li.className = "s-" + it.status;
 
       var title = document.createElement("div");
       title.className = "title";
@@ -124,19 +143,29 @@
 
       var st = document.createElement("div");
       st.className = "status";
-      st.textContent = "状況: " + (STATUS[it.status] || it.status);
+      st.appendChild(document.createTextNode("状況　"));
+      var badge = document.createElement("span");
+      badge.className = "badge";
+      badge.textContent = STATUS[it.status] || it.status;
+      st.appendChild(badge);
       li.appendChild(st);
 
       if (it.reviewComment) {
         var rv = document.createElement("div");
         rv.className = "review";
-        rv.textContent = "審査者のコメント: " + it.reviewComment;
+        var rvh = document.createElement("b");
+        rvh.textContent = "審査者のコメント";
+        rv.appendChild(rvh);
+        rv.appendChild(document.createTextNode(it.reviewComment));
         li.appendChild(rv);
       }
       if (it.comment) {
         var mine = document.createElement("div");
         mine.className = "mine";
-        mine.textContent = "申請時のコメント: " + it.comment;
+        var mh = document.createElement("b");
+        mh.textContent = "申請時のコメント";
+        mine.appendChild(mh);
+        mine.appendChild(document.createTextNode(it.comment));
         li.appendChild(mine);
       }
       ul.appendChild(li);
