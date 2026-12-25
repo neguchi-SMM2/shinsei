@@ -1,0 +1,60 @@
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  font-family: system-ui, "Hiragino Sans", "Yu Gothic", Meiryo, sans-serif;
+  font-size: 16px;
+  line-height: 1.7;
+  color: #222;
+  background: #fff;
+}
+header, main { max-width: 640px; margin: 0 auto; padding: 0 16px; }
+header { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; padding-top: 16px; padding-bottom: 8px; border-bottom: 1px solid #bbb; }
+h1 { font-size: 1.15rem; margin: 0; }
+h2 { font-size: 1.05rem; margin: 28px 0 8px; }
+main { padding-top: 16px; padding-bottom: 48px; }
+p { margin: 0 0 12px; }
+.small { font-size: 0.85rem; color: #555; margin-top: 4px; }
+.error { color: #b00020; min-height: 1.7em; }
+.notice-line { color: #1a5e20; }
+
+label { display: block; margin: 16px 0 4px; }
+label.check { display: flex; gap: 8px; align-items: center; margin: 20px 0; }
+input[type=text], input[type=password], textarea {
+  width: 100%;
+  font: inherit;
+  padding: 8px;
+  border: 1px solid #888;
+  border-radius: 0;
+  background: #fff;
+  color: inherit;
+}
+textarea { resize: vertical; }
+input[type=checkbox] { width: 18px; height: 18px; }
+
+button {
+  font: inherit;
+  padding: 8px 20px;
+  border: 1px solid #333;
+  background: #eee;
+  color: #222;
+  border-radius: 0;
+  cursor: pointer;
+}
+button:disabled { color: #888; border-color: #aaa; background: #f4f4f4; cursor: default; }
+button.plain { background: #fff; }
+button.link { border: 0; background: none; padding: 0; color: #0645ad; text-decoration: underline; }
+form > button { margin-top: 20px; }
+.buttons { display: flex; gap: 12px; margin-top: 20px; }
+
+.notes { padding-left: 1.4em; margin: 0; }
+.notes li { margin-bottom: 8px; }
+
+.applications { list-style: none; margin: 0; padding: 0; }
+.applications li { border-top: 1px solid #ccc; padding: 12px 0; }
+.applications li:last-child { border-bottom: 1px solid #ccc; }
+.applications .title { font-weight: bold; word-break: break-all; }
+.applications .meta { font-size: 0.85rem; color: #555; }
+.applications .status { margin-top: 4px; }
+.applications .review { margin-top: 6px; padding-left: 10px; border-left: 3px solid #999; white-space: pre-wrap; word-break: break-all; }
+.applications .mine { margin-top: 6px; font-size: 0.9rem; color: #444; white-space: pre-wrap; word-break: break-all; }
